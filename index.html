@@ -328,6 +328,7 @@ function preview(){const{rows,hd,map}=imp;
  $('#prev').innerHTML='<tr>'+map.map((m,i)=>`<th><select data-i="${i}" class="${m?'on':''}" aria-label="Колонка ${i+1}">${(tab==='people'?FLD_P:FLD).map(([v,t])=>`<option value="${v}"${v===m?' selected':''}>${t}</option>`).join('')}</select></th>`).join('')+'</tr>'+rows.slice(Math.max(0,hd),hd+8).map((r,i)=>`<tr class="${i===0&&hd>=0?'hd':''}">${map.map((_,j)=>`<td>${esc(r[j])}</td>`).join('')}</tr>`).join('');summary()}
 function summary(){const P=tab==='people',has=imp.map.includes(P?'owner':'plate'),p=parse();let h='';
  if(!has)h=P?'<b>Вкажіть, у якій колонці прізвище.</b>':'<b>Вкажіть, у якій колонці номер машини.</b>';else{h=`<b>Розпізнано ${P?'осіб':'машин'}: ${p.out.length}</b>`;
+ if(P){const y=p.out.filter(c=>c.lvl==='y').length;h+=`<div>Жовтий рівень: <b>${y}</b>, загальний доступ: <b>${p.out.length-y}</b></div>`}
  if(p.noPl.length)h+=`<div class="e">Рядки без ${P?'прізвища':'номера'}, їх не буде додано: ${esc(few(p.noPl))}</div>`;
  if(p.odd.length)h+=`<div class="w">Незвичний формат номера, звірте: ${esc(few(p.odd))}</div>`;
  if(p.badD.length)h+=`<div class="e">Не розпізнано дату в рядках: ${few(p.badD)}. Такі записи матимуть позначку «Уточнити дозвіл».</div>`;
